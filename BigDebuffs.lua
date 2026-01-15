@@ -786,7 +786,7 @@ local anchors = {
     },
 }
 
-if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
+if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or C_UnitAuras then
     anchors.Blizzard.units = {
         player = "PlayerFrame",
         pet = "PetPortrait",
@@ -1382,7 +1382,7 @@ hooksecurefunc("CompactUnitFrame_UpdateAll", function(frame)
 	end
 end)
 
-if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
+if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or C_UnitAuras then
     function BigDebuffs:PLAYER_TALENT_UPDATE()
         local specID = GetSpecializationInfo(GetSpecialization() or 1)
         self.specDispel = specID and self.specDispelTypes[specID] and self.specDispelTypes[specID]
@@ -1835,7 +1835,7 @@ else
     end)
 end
 end
-if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
+if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or C_UnitAuras then
     function BigDebuffs.GetTestAuras()
         local testAuras = {}
         for _,debuff in ipairs (TestDebuffs) do
