@@ -1543,7 +1543,7 @@ end
 
 local CompactUnitFrame_UtilSetDebuff = CompactUnitFrame_UtilSetDebuff
 
-if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or (not CompactUnitFrame_UpdateDebuffs and CompactUnitFrame_UpdateAuras) then
+if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or (not CompactUnitFrame_UpdateDebuffs and C_UnitAuras) then
     hooksecurefunc("CompactUnitFrame_UpdateAuras", function(frame, unitAuraUpdateInfo)
         if not BigDebuffs.db.profile then return end
         if not BigDebuffs.db.profile.raidFrames then return end
@@ -1834,6 +1834,7 @@ else
         end
     end)
 end
+end
 if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
     function BigDebuffs.GetTestAuras()
         local testAuras = {}
@@ -2055,6 +2056,9 @@ else
                     if not frame.BigDebuffs[index] then break end
                     frame.BigDebuffs[index].baseSize = frame:GetHeight() * debuffs[i][2] * 0.01
                     frame.BigDebuffs[index].spellId = debuffs[i][5];
+                    if not frame.BigDebuffs[index].maxHeight then
+                        frame.BigDebuffs[index].maxHeight = frame:GetHeight();
+                    end
                     CompactUnitFrame_UtilSetDebuff(frame.BigDebuffs[index],
                         frame.displayedUnit, debuffs[i][1], nil, false, false)
                     frame.BigDebuffs[index].cooldown:SetSwipeColor(0, 0, 0, 0.7)
